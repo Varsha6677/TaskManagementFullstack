@@ -1,0 +1,211 @@
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.App { max-width: 1200px; margin: 0 auto; }
+
+.header {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px 30px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.header h1 { font-size: 2.2em; }
+
+.user-info { display: flex; gap: 15px; align-items: center; }
+
+.logout-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover { background: rgba(255,255,255,0.3); }
+
+.login-container, .dashboard {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.login-form, .task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+
+input {
+  flex: 1;
+  padding: 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+input:focus { outline: none; border-color: #667eea; }
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(16,185,129,0.3);
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.task-list {
+  margin-top: 30px;
+  display: grid;
+  gap: 20px;
+}
+
+.task-item {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  border-left: 5px solid #667eea;
+}
+
+.task-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.task-item.completed {
+  opacity: 0.7;
+  border-left-color: #10b981;
+}
+
+.task-content h3 {
+  color: #1f2937;
+  margin-bottom: 8px;
+  font-size: 1.4em;
+}
+
+.task-content p { color: #6b7280; margin-bottom: 10px; }
+
+.task-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.toggle-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  flex: 1;
+}
+
+.toggle-btn:hover { box-shadow: 0 5px 15px rgba(59,130,246,0.4); }
+
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  flex: 1;
+}
+
+.delete-btn:hover { box-shadow: 0 5px 15px rgba(239,68,68,0.4); }
+
+.loading, .error, .empty-state {
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+.error { color: #ef4444; background: #fef2f2; }
+.loading { color: #6b7280; }
+.empty-state { color: #6b7280; }
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 15px; text-align: center; }
+  .form-row, .task-actions { flex-direction: column; }
+  input, button { width: 100%; }
+}
